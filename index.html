@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Bingo</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Bingo 🎄</h1>
+  </header>
+
+  <div class="center-controls">
+    <div class="center-row">
+      <label>Min <input id="min-number" type="number" min="1" value="1"></label>
+      <label>Max <input id="max-number" type="number" min="1" value="90"></label>
+
+      <label>Mostrar (s) <input id="show-duration" type="number" min="1" value="10"></label>
+    </div>    
+    <div class="center-subrow">
+      <label><input id="play-sound" type="checkbox" checked> Som</label>
+      <div class="stats"><div>Restantes: <span id="remaining-count">90</span></div><div>Sorteados: <span id="drawn-count">0</span></div></div>
+    </div>
+
+    <div class="primary-actions" role="group" aria-label="Controles principais">
+      <button id="start-pause" class="btn-primary large">Iniciar</button>
+      <button id="reset-all" class="btn-secondary large">Reset</button>
+    </div>
+  </div>
+
+  <main class="app">
+    <section class="board">
+      <div id="current-number" class="current">—</div>
+      <div id="status" class="status">Parado</div>
+      <div id="countdown" class="countdown">—</div>
+
+      <div id="ticker" class="ticker" role="img" aria-label="Rolo de números restantes">
+        <div class="ticker-viewport" aria-hidden="true">
+          <div id="ticker-slot" class="ticker-slot">—</div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="sidebar">
+      <h2>Já saíram</h2>
+      <ul id="drawn-list" aria-live="polite"></ul>
+      <div class="sidebar-actions">
+        <button id="clear-drawn">Limpar lista</button>
+      </div>
+    </aside>
+  </main>
+  <script src="app.js" defer></script>
+</body>
+</html>
